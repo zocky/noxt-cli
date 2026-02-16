@@ -21,7 +21,7 @@
   ],
   "author": "Zoran Obradović [https://github.com/zocky]",
   "license": "GPL-3.0-or-later",
-  "dependencies": {
+  "peerDependencies": {
     "js-yaml": "^4.1.0",
     "minimist": "^1.2.8",
     "noxt-server": "^0.1.14"

@@ -10,6 +10,12 @@ import {
 import { spawnSync } from 'child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const { _: args, ...options } = minimist(process.argv.slice(2), {
+  string: ['views'],   // treat as strings
+  unknown: (arg) => true
+});
+
+execute(args, options);
 
 async function copyDir(src, dest) {
   await mkdir(dest, { recursive: true });

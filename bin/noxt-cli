@@ -1,25 +1,15 @@
-#!/usr/bin/env node
-import minimist from 'minimist';
-//import 'console-with-location';
+#!/bin/sh
+echo "Noxt CLI"
+SCRIPT_DIR="$(dirname "$(realpath "$0")")"
 
-import  * as cmd_start  from './cmd_start.js';
-import  * as cmd_create  from './cmd_create.js';
+if [ "$1" = "start" ]; then
+  node --input-type=module -e "$(cat "$SCRIPT_DIR/cmd_start.js")" "$@"
+  exit
+fi
 
-const commands = {
-  start: cmd_start,
-  create: cmd_create,
-};
+if [ "$1" = "create" ]; then
+  cat $(dirname $(realpath $0))/cmd_create.js | node - "$@"
+  exit
+fi
 
-const { _: args, ...options } = minimist(process.argv.slice(2), {
-  string: ['views'],   // treat as strings
-  unknown: (arg) => true
-});
-
-const cmd = args.shift() ?? 'start';
-
-if (cmd in commands) {
-  await commands[cmd].execute(args, options);
-} else {
-  console.log(`Usage: noxt-cli <${Object.keys(commands).join('|')}> [options]`);
-  process.exit(1);
-}
+echo "Usage: noxt-cli <start|create> [options]"

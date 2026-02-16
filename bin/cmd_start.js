@@ -3,9 +3,15 @@ import fs from 'fs';
 import path from 'path';
 import yaml from 'js-yaml';
 import { startServer } from 'noxt-server';
+import minimist from 'minimist';
 //import 'console-with-location';
 
-const __dirname = path.dirname(new URL(import.meta.url).pathname);
+
+const { _: args, ...options } = minimist(process.argv.slice(2), {
+  string: ['views'],   // treat as strings
+  unknown: (arg) => true
+});
+await execute(args, options);
 
 function die(msg) {
   console.error(msg);
@@ -18,7 +24,7 @@ function warn(msg) {
 
 export async function execute([recipe], options) {
   // read deafault config
-  let config = yaml.load(fs.readFileSync(path.resolve(__dirname, '../default.config.yaml'), 'utf8'));
+  let config = {} // yaml.load(fs.readFileSync(path.resolve(__dirname, '../default.config.yaml'), 'utf8'));
 
   // read local config if exists
   const configPath = 'noxt.config.yaml';
@@ -45,8 +51,7 @@ export async function execute([recipe], options) {
     config[key] = options[key] ?? config[key];
   }
 
-
-  startServer({ config, recipe }).catch(err => {
+  startServer({ config, recipe, import: p => import(p) }).catch(err => {
     console.error(`[noxt-server] Error starting server: ${err.message}`);
     console.log(`[noxt-server]`, err.stack);
     process.exit(1);

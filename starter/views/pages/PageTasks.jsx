@@ -4,17 +4,17 @@ export const fetch = {
   tasks: 'https://jsonplaceholder.typicode.com/todos'
 }
 
-export default function PageTasks({ tasks }, {
+export default async function PageTasks({ tasks }, {
   // all components are available here
   Json, PageTask, Sidebar,
   // so are request and response objects
   req, res, params,
   // utils are extendable by your units in ../../units
   utils,
-  // use slot(name,key,value) to pass values to the layout
+  // use await slot(name,key,value) to pass values to the layout
   slot,
 }) {
-  slot('title', 'main', 'Tasks');
+  await slot('title', 'main', 'Tasks');
   return (
     <>
       <main>
