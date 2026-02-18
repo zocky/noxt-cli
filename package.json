@@ -26,9 +26,6 @@
     "minimist": "^1.2.8",
     "noxt-server": "^0.1.14"
   },
-  "devDependencies": {
-    "noxt-server": "../noxt-server"
-  },
   "engines": {
     "node": ">=18"
   }
