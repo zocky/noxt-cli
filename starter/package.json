@@ -9,10 +9,10 @@
     "prod": "NODE_ENV=production noxt-cli start app/main"
   },
   "dependencies": {
-    "minimist": "^1.2.8"
+    "minimist": "^1.2.8",
+    "noxt-server": "^0.1.16"
   },
   "devDependencies": {
-    "noxt-server": "^0.1.14",
     "nodemon": "^3.0.1"
   }
 }

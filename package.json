@@ -24,7 +24,7 @@
   "peerDependencies": {
     "js-yaml": "^4.1.0",
     "minimist": "^1.2.8",
-    "noxt-server": "^0.1.14"
+    "noxt-server": "^0.1.16"
   },
   "engines": {
     "node": ">=18"
